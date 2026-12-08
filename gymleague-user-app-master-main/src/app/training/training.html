@@ -1,0 +1,42 @@
+<main class="page training">
+@if (isLoading == true) {
+  <p class="loading">Loading training plan...</p>
+} 
+@else if (plan && plan.length > 0) {
+  <div class="top">
+    <span class="count num"><b>{{ currentindex + 1 }}</b> / {{ plan.length }}</span>
+    <button type="button" class="btn-text" [routerLink]="'/planer'">Finish</button>
+  </div>
+  <div class="progress" role="progressbar" [attr.aria-valuenow]="currentindex + 1" aria-valuemin="1" [attr.aria-valuemax]="plan.length">
+    <div class="progress-fill" [style.width.%]="((currentindex + 1) / plan.length) * 100"></div>
+  </div>
+
+  <div class="exercise-container">
+    <h1 class="exercise-name">{{ plan[currentindex].name }}</h1>
+    
+    <form [formGroup]="exerciseform" (ngSubmit)="save()">
+      <div class="numbers">
+        <div>
+          <label for="weight">weight</label>
+          <input id="weight" [placeholder]="lastLog(plan[currentindex])[0]" formControlName="weight" type="number" inputmode="decimal">
+        </div>
+        <div>
+          <label for="reps">reps</label>
+          <input id="reps" [placeholder]="lastLog(plan[currentindex])[1]" formControlName="reps" type="number" inputmode="numeric">
+        </div>
+      </div>
+      
+      <button class="btn-wide save" type="submit">save</button>
+    </form>
+    
+    @if (responseMessage) {
+      <p class="response-message notice">{{ responseMessage }}</p>
+    }
+  </div>
+
+  <div class="navigation-controls">
+    <button type="button" (click)="previous()" [disabled]="currentindex === 0">previous</button>
+    <button class="btn-solid" type="button" (click)="next()" [disabled]="currentindex === plan.length - 1 || saved == false">next</button>
+  </div>
+} 
+</main>

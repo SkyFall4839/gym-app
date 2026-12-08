@@ -1,0 +1,10 @@
+<app-personesheader></app-personesheader>
+<main class="page">
+  <header class="page-head">
+    <h1>people</h1>
+  </header>
+  @for (profile of Hprofilearray(); track $index) {
+    <app-profilecontent [profile]="profile"></app-profilecontent>
+  }
+</main>
+<app-footer/>

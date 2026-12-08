@@ -1,0 +1,74 @@
+.creator {
+  margin-bottom: 28px;
+}
+
+.event {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.event-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+h2 {
+  font-size: 1.7rem;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  margin: 6px 0 10px;
+  font-size: 0.92rem;
+  color: var(--fg-2);
+}
+
+.desc {
+  max-width: 60ch;
+}
+
+// Public/private flag in the slanted kit style
+.badge {
+  position: relative;
+  z-index: 0;
+  flex: none;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  font-style: italic;
+  font-stretch: 75%;
+  color: var(--on-teal);
+}
+
+.badge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--teal);
+  transform: skewX(var(--slant));
+}
+
+.badge.private {
+  color: var(--fg);
+}
+
+.badge.private::before {
+  background: var(--band-2);
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.stats .num {
+  font-weight: 850;
+}
+
+.attendees {
+  margin-top: 10px;
+}

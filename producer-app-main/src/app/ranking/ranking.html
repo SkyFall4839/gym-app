@@ -1,0 +1,54 @@
+<app-header></app-header>
+<main class="page">
+  <header class="page-head">
+    <h1>ranking</h1>
+  </header>
+
+  <div class="switch" role="tablist" aria-label="Leagues">
+    <button role="tab" [class.on]="selected() === 'gyms'" [attr.aria-selected]="selected() === 'gyms'" (click)="select('gyms')">gyms</button>
+    <button role="tab" [class.on]="selected() === 'coaches'" [attr.aria-selected]="selected() === 'coaches'" (click)="select('coaches')">coaches</button>
+    <button role="tab" [class.on]="selected() === 'users'" [attr.aria-selected]="selected() === 'users'" (click)="select('users')">athletes</button>
+  </div>
+
+  @if (loading()) {
+    <p class="info">loading...</p>
+  } @else if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  } @else {
+    @switch (selected()) {
+      @case ('gyms') {
+        <p class="hint">team score = points of the gym's coaches + members without a coach</p>
+        <div class="scroll-x">
+          <table class="league">
+            <tr><th>place</th><th>gym</th><th>coaches</th><th>members</th><th>score</th></tr>
+            @for (g of gyms(); track g.id) {
+              <tr><td>{{ g.rank }}</td><td>{{ g.name }}</td><td>{{ g.coaches }}</td><td>{{ g.members }}</td><td>{{ g.score }}</td></tr>
+            }
+          </table>
+        </div>
+      }
+      @case ('coaches') {
+        <p class="hint">team score = points of all athletes the coach authenticated</p>
+        <div class="scroll-x">
+          <table class="league">
+            <tr><th>place</th><th>coach</th><th>athletes</th><th>score</th></tr>
+            @for (c of coaches(); track c.id) {
+              <tr><td>{{ c.rank }}</td><td>{{ c.name }}</td><td>{{ c.members }}</td><td>{{ c.score }}</td></tr>
+            }
+          </table>
+        </div>
+      }
+      @case ('users') {
+        <div class="scroll-x">
+          <table class="league">
+            <tr><th>place</th><th>athlete</th><th>score</th></tr>
+            @for (u of users(); track u.placement) {
+              <tr><td>{{ u.placement }}</td><td>{{ u.name }}</td><td>{{ u.score }}</td></tr>
+            }
+          </table>
+        </div>
+      }
+    }
+  }
+</main>
+<app-footer></app-footer>

@@ -1,0 +1,44 @@
+<app-header></app-header>
+@if (loading()) {
+  <main class="page"><p class="info">loading...</p></main>
+} @else if (errorMessage()) {
+  <main class="page"><p class="error">{{ errorMessage() }}</p></main>
+} @else {
+  <!-- Own team score = points of all athletes this coach authenticated -->
+  <section class="scoreboard" aria-label="Your team score">
+    <div class="scoreboard-inner">
+      <h1>your team score</h1>
+      <p class="score num">{{ me()?.score ?? 0 }}</p>
+      @if (me(); as m) {
+        <p class="score-detail">place {{ m.rank }} of {{ coaches().length }} &middot; {{ m.members }} athletes</p>
+      }
+    </div>
+  </section>
+
+  <main class="page">
+    <section class="section tight">
+      <h2>coach league</h2>
+      <div class="scroll-x">
+          <table class="league">
+            <tr><th>place</th><th>coach</th><th>athletes</th><th>score</th></tr>
+            @for (c of coaches(); track c.id) {
+              <tr [class.me]="c.id === myId()"><td>{{ c.rank }}</td><td>{{ c.name }}</td><td>{{ c.members }}</td><td>{{ c.score }}</td></tr>
+            }
+          </table>
+        </div>
+    </section>
+
+    <section class="section">
+      <h2>gym league</h2>
+      <div class="scroll-x">
+          <table class="league">
+            <tr><th>place</th><th>gym</th><th>coaches</th><th>score</th></tr>
+            @for (g of gyms(); track g.id) {
+              <tr><td>{{ g.rank }}</td><td>{{ g.name }}</td><td>{{ g.coaches }}</td><td>{{ g.score }}</td></tr>
+            }
+          </table>
+        </div>
+    </section>
+  </main>
+}
+<app-footer></app-footer>

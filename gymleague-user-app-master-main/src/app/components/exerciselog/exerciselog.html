@@ -1,0 +1,16 @@
+<div class="log-entry">
+    <h3>{{exercise().name}}</h3>
+    <form id="form" [formGroup]="exerciseform" (ngSubmit)="save()">
+        <div class="fields">
+            <div>
+                <label for="weight">weight</label> <!--weight, reps-->
+                <input id="weight" placeholder={{exercise().weight}} formControlName="weight" inputmode="decimal">
+            </div>
+            <div>
+                <label for="reps">reps</label> <!--weight, reps-->
+                <input id="reps" placeholder={{exercise().reps}} formControlName="reps" inputmode="numeric"><!--weight, reps ! preprint last weight!-->
+            </div>
+        </div>
+        <button type="submit">save</button>
+    </form>
+</div>

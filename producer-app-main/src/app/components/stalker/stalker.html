@@ -1,0 +1,50 @@
+<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="stalker-name">
+<div class="sheet">
+<div class="sheet-bar">
+    <p>stalker</p>
+    <button class="btn-sm" (click)="finish()">exit</button>
+</div>
+<div class="profile">
+    <div class="image">
+        <img src="https://i.pinimg.com/474x/d7/95/c3/d795c373a0539e64c7ee69bb0af3c5c3.jpg?nii=t" alt="profilepicture unavailable">
+    </div>
+    <div class="content">  
+        <h2 id="stalker-name">{{victimdata()[0].username}}</h2>
+        <dl class="facts">
+            <dt>born</dt><dd>{{victimdata()[0].birthday}}</dd>
+            <dt>gender</dt><dd>{{victimdata()[0].gender}}</dd>
+            <dt>trains</dt><dd>{{victimdata()[0].discipline}}</dd>
+            <dt>level</dt><dd>{{victimdata()[0].niveau}}</dd>
+        </dl>
+<!--        @for (item of victimdata()[0].groups; track $index) {
+            <p>item</p> move on one line
+    }-->
+    </div> 
+</div> 
+<!--connect button?
+decide size, ev remove funtions-->
+@for (post of victimpost(); track $index) {
+<article class="post">
+    <div class="image">
+        <img src="https://i.pinimg.com/474x/d7/95/c3/d795c373a0539e64c7ee69bb0af3c5c3.jpg?nii=t" alt="profilepicture unavailable">
+    </div>
+    <div class="content">  
+        @if (post.likes != null) {
+        <h2>{{post.creator}} , {{post.likes}}, {{post.comments}}</h2>
+        <button class="btn-sm" (click)="like(post.id)">like</button>
+        }
+    </div> 
+    <div>
+        <p>{{post.description}}</p>
+    </div>
+    <div>
+        <!--add mini scrollview
+        @for (comment of post.comments; track $index) {
+            <p>{{comment.username}}, {{comment.time}}</p>
+            <p>{{comment.comment}}</p>
+        }-->
+    </div>
+</article> 
+}
+</div>
+</div>

@@ -1,0 +1,28 @@
+<form [formGroup]="postform" (ngSubmit)="posting()">
+  <h2 class="title">new post</h2>
+
+  <!-- Text Input: Title -->
+  <div class="field">
+    <label for="post-title">Image Title</label>
+    <input id="post-title" type="text" formControlName="title" placeholder="e.g. new deadlift PR" />
+  </div>
+
+  <!-- Text Input: Description -->
+  <div class="field">
+    <label for="post-description">Description</label>
+    <input id="post-description" formControlName="description" placeholder="what happened, how heavy">
+  </div>
+
+  <!-- File Input -->
+  <div class="field">
+    <label for="post-image">Select Image</label>
+    <input id="post-image" type="file" (change)="onFileSelected($event)" accept="image/*" />
+  </div>
+
+  <!-- Submit Button -->
+  <div class="actions">
+    <button type="submit" [disabled]="postform.invalid || !selectedFile">
+      Upload &amp; Process
+    </button>
+  </div>
+</form>

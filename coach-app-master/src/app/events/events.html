@@ -1,0 +1,50 @@
+<app-header></app-header>
+<main class="page">
+  <header class="page-head split">
+    <h1>my events</h1>
+    <button [class.btn-solid]="!creator" (click)="changecreator()">{{ creator ? 'close' : 'create event' }}</button>
+  </header>
+
+  @if (creator) {
+    <section class="panel creator">
+      <app-eventcreator (created)="onCreated()"></app-eventcreator>
+    </section>
+  }
+
+  @if (loading()) {
+    <p class="info">loading...</p>
+  } @else if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  } @else {
+    @for (event of events(); track event.id) {
+      <article class="event">
+        <div class="event-head">
+          <h2>{{ event.name }}</h2>
+          <span class="badge" [class.private]="event.status">{{ event.status ? 'private' : 'public' }}</span>
+        </div>
+        <p class="meta">on <b>{{ event.date }}</b> at <b>{{ event.location }}</b></p>
+        @if (event.description) {
+          <p class="desc">{{ event.description }}</p>
+        }
+        <div class="stats">
+          <button class="btn-text" (click)="toggleAttendees(event.id)">
+            <span class="num">{{ event.attending.length }}</span> attending
+          </button>
+          <span class="secondary"><span class="num">{{ event.cancelled }}</span> cancelled</span>
+        </div>
+        @if (openId() === event.id) {
+          <ul class="rows attendees">
+            @for (person of event.attending; track person.id) {
+              <li>{{ person.name }}</li>
+            } @empty {
+              <li class="none">nobody has joined yet.</li>
+            }
+          </ul>
+        }
+      </article>
+    } @empty {
+      <p class="info">you haven't created any events yet.</p>
+    }
+  }
+</main>
+<app-footer></app-footer>

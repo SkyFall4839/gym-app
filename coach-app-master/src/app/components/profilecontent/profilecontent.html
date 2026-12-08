@@ -1,0 +1,58 @@
+@if (profile(); as prof) {
+<article class="profile">
+    <div class="image">
+        <img [src]="prof.image" [alt]="prof.username">
+    </div>
+    <div class="content">
+        <h2>{{prof.username}}</h2>
+        <table class="facts">
+            <tr>
+        <td>
+            <div class="label">born</div>
+            <div class="value">{{prof.birthday}}</div>
+        </td>
+        <td>
+            <div class="label">gender</div>
+            <div class="value">{{prof.gender}}</div>
+        </td>
+    </tr>
+        <tr>
+        <td>
+            <div class="label">based in</div>
+            <div class="value">{{prof.location}}</div>
+        </td>
+        <td>
+            <div class="label">as</div>
+            <div class="value">{{prof.discipline}}</div>
+        </td>
+    </tr>
+             <tr>
+        <td>
+            <div class="label">niveau is</div>
+            <div class="value">{{prof.niveau}}</div>
+        </td>
+        <td>
+            <div class="label">says</div>
+            <div class="value">{{prof.description}}</div>
+        </td>
+    </tr>
+        </table>
+        
+        <div class="status">
+            @if (prof.status == "open") {
+                <button class="btn-sm btn-solid" (click)="contact()">contact</button>
+            }
+            @else if (prof.status == "requested") {
+                <button class="btn-sm btn-teal" (click)="accept()">accept</button>
+            }
+            @else if (prof.status == "mutual") {
+                <p>you're friends already</p>
+            }
+            @else if (prof.status == "closed") {
+                <p>you're waiting for a reply</p>
+            }
+
+        </div>
+    </div>
+</article>
+}

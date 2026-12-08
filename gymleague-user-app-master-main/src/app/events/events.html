@@ -1,0 +1,20 @@
+<!-- add slider button open/invited, def invited, implement components-->
+<app-header></app-header>
+<main class="page">
+<header class="page-head">
+    <h1>events</h1>
+</header>
+
+<div class="switch" role="tablist" aria-label="Event lists">
+    <button role="tab" [class.on]="selector() == true" [attr.aria-selected]="selector() == true" (click)="changeclosed()">your groups</button>
+    <button role="tab" [class.on]="selector() == false" [attr.aria-selected]="selector() == false" (click)="changeopen()">open events</button>
+</div>
+
+@if (selector() == true) {
+<app-invited></app-invited>
+ }
+@else {
+<app-open></app-open>
+ }
+</main>
+<app-footer></app-footer>

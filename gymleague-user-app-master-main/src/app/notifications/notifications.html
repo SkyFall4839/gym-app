@@ -1,0 +1,29 @@
+<!-- 
+add writing notifications to backend:
+- connectionroutes
+- eventroutes
+- pr exerciseroutes
+- like routes a. comment routes
+- upload routes
+
+get last xy notifications (lazy loading? idk...)
+mark up "new" notificatios
+set a loop to run for notifications regulary
+learn to push notifications
+-->
+<app-backheader></app-backheader>
+
+<main class="page">
+    <header class="page-head">
+        <h1>notifications</h1>
+    </header>
+    <ul class="rows">
+    @for (note of notifications(); track $index) {
+        <li>
+            <p class="grow"><b>{{note.fromname}}</b>: {{note.message}}</p>
+        </li>
+    } @empty {
+        <li class="none">Nothing new.</li>
+    }
+    </ul>
+</main>

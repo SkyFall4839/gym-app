@@ -1,0 +1,12 @@
+@for (event of events(); track $index) {
+    <article class="event">
+        <div class="text">
+            <h1>{{event.name}}</h1>
+            <p class="meta">by <b>{{event.owner}}</b> at <b>{{event.location}}</b></p>
+            <p class="desc">{{event.description}}</p>
+        </div>
+        <button class="btn-teal" (click)="suscribe(event.id)">im comming</button>
+   </article>
+} @empty {
+    <p class="none">No open events right now.</p>
+}

@@ -1,0 +1,50 @@
+.scoreboard {
+  color: var(--on-teal);
+  background: var(--teal);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), 0 100%);
+}
+
+.scoreboard-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 16px;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 18px var(--gutter) 44px;
+}
+
+h1 {
+  flex: 1 0 100%;
+  font-size: 1rem;
+  font-weight: 750;
+  font-style: normal;
+  font-stretch: 100%;
+  color: inherit;
+}
+
+.score {
+  margin: 0;
+  font-size: clamp(3.8rem, 19vw, 8.5rem);
+  font-weight: 900;
+  font-style: italic;
+  font-stretch: 62%;
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.btn {
+  margin-bottom: 4px;
+  --btn-bg: var(--bar);
+  --btn-fg: var(--fg);
+
+  &:hover {
+    --btn-bg: var(--bg);
+  }
+}
+
+.boards {
+  padding-top: 4px;
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">GymLeague</string>
+    <string name="title_activity_main">GymLeague</string>
+    <string name="package_name">com.offrify.gymleague.user</string>
+    <string name="custom_url_scheme">com.offrify.gymleague.user</string>
+</resources>

@@ -1,0 +1,30 @@
+:host {
+  display: block;
+  padding-bottom: 16px;
+}
+
+table {
+  font-size: 0.92rem;
+}
+
+th {
+  border-bottom-width: 1px;
+}
+
+tbody tr:nth-child(odd) td {
+  background: rgba(19, 66, 64, 0.55);
+}
+
+.date {
+  font-weight: 750;
+  white-space: nowrap;
+  color: var(--teal-hi);
+}
+
+.set {
+  white-space: nowrap;
+}
+
+.empty {
+  color: var(--fg-3);
+}

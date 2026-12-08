@@ -1,0 +1,90 @@
+<app-personesheader></app-personesheader>
+@if (loading()) {
+  <main class="page"><p class="info">loading...</p></main>
+} @else if (errorMessage()) {
+  <main class="page"><p class="error">{{ errorMessage() }}</p></main>
+} @else if (stats(); as s) {
+  <section class="scoreboard" aria-label="Followers">
+    <div class="scoreboard-inner">
+      <h1>followers</h1>
+      <p class="score num">{{ s.followers }}</p>
+      <p class="score-detail">{{ s.audience.count }} people reached</p>
+    </div>
+  </section>
+
+  <main class="page">
+  <section class="cards" aria-label="Key numbers">
+    <div class="card"><span class="value">{{ s.events.total }}</span><span class="label">events</span></div>
+    <div class="card"><span class="value">{{ s.events.upcoming }}</span><span class="label">upcoming events</span></div>
+    <div class="card"><span class="value">{{ s.events.attendees }}</span><span class="label">sign-ups</span></div>
+    <div class="card"><span class="value">{{ s.posts.likes }}</span><span class="label">likes on posts</span></div>
+  </section>
+
+  <section class="section">
+    <h2>events</h2>
+    <dl class="facts">
+      <dt>created</dt><dd class="num">{{ s.events.total }}</dd>
+      <dt>upcoming</dt><dd class="num">{{ s.events.upcoming }}</dd>
+      <dt>sign-ups</dt><dd class="num">{{ s.events.attendees }}</dd>
+      <dt>cancellations</dt><dd class="num">{{ s.events.cancellations }}</dd>
+      <dt>attendance rate</dt>
+      <dd class="num">{{ s.events.attendanceRate === null ? '–' : (s.events.attendanceRate | number) + ' %' }}</dd>
+    </dl>
+    @if (s.topEvents.length > 0) {
+      <h3>most popular</h3>
+      <div class="scroll-x">
+        <table class="league">
+          <tr><th>place</th><th>event</th><th>sign-ups</th></tr>
+          @for (e of s.topEvents; track e.id; let i = $index) {
+            <tr><td>{{ i + 1 }}</td><td>{{ e.name }} <span class="secondary">({{ e.date }})</span></td><td>{{ e.attendees }}</td></tr>
+          }
+        </table>
+      </div>
+    }
+  </section>
+
+  <section class="section">
+    <h2>audience</h2>
+    @if (s.audience.count === 0) {
+      <p class="info">nobody has signed up for your events yet.</p>
+    } @else {
+      <div class="scroll-x">
+        <table class="compare">
+          <tr><th></th><th>your audience</th><th>all users</th></tr>
+          <tr><td>average age</td><td>{{ s.audience.averageAge ?? '–' }}</td><td>{{ s.all.averageAge ?? '–' }}</td></tr>
+          <tr><td>favourite discipline</td><td>{{ favourite(s.audience.discipline) }}</td><td>{{ favourite(s.all.discipline) }}</td></tr>
+          <tr><td>most represented gender</td><td>{{ favourite(s.audience.gender) }}</td><td>{{ favourite(s.all.gender) }}</td></tr>
+        </table>
+      </div>
+      <h3>disciplines</h3>
+      @for (b of bars(s.audience.discipline); track b.label) {
+        <div class="bar-row">
+          <span class="bar-label">{{ b.label }}</span>
+          <div class="bar"><div class="bar-fill" [style.width.%]="b.percent"></div></div>
+          <span class="num">{{ b.count }}</span>
+        </div>
+      }
+      <h3>gender</h3>
+      @for (b of bars(s.audience.gender); track b.label) {
+        <div class="bar-row">
+          <span class="bar-label">{{ b.label }}</span>
+          <div class="bar"><div class="bar-fill" [style.width.%]="b.percent"></div></div>
+          <span class="num">{{ b.count }}</span>
+        </div>
+      }
+    }
+  </section>
+
+  <section class="section">
+    <h2>posts</h2>
+    <dl class="facts">
+      <dt>posts</dt><dd class="num">{{ s.posts.total }}</dd>
+      <dt>likes</dt><dd class="num">{{ s.posts.likes }}</dd>
+      <dt>comments</dt><dd class="num">{{ s.posts.comments }}</dd>
+    </dl>
+  </section>
+
+  <p class="more"><a class="btn" routerLink="/ranking">see the rankings</a></p>
+  </main>
+}
+<app-footer></app-footer>

@@ -1,0 +1,28 @@
+<div class="scroll-x">
+<table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      @for (exercise of tableMatrix().headers; track exercise) {
+        <th>{{ exercise }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (row of tableMatrix().rows; track row.date) {
+      <tr>
+        <td class="date">{{ row.date }}</td>
+        @for (cell of row.cells; track $index) {
+          <td>
+            @for (log of cell; track $index) {
+              <div class="set">{{ log }}</div>
+            } @empty {
+              <span class="empty">-</span>
+            }
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>
+</div>

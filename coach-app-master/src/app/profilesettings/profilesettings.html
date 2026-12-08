@@ -1,0 +1,65 @@
+<app-backheader></app-backheader>
+<main class="page">
+<header class="page-head">
+    <h1>edit profile</h1>
+</header>
+
+@if (me(); as me) {
+<div class="profile">
+    <section class="section tight">
+        <h2>picture</h2>
+        <div class="picture">
+            <div class="image">
+                <img [src]="me.image" [alt]="me.username">
+            </div>
+            <!-- File Input -->
+            <div class="upload">
+                <label for="profile-image">Select Image</label>
+                <input id="profile-image" type="file" (change)="onFileSelected($event)" accept="image/*" />
+                <button type="button" class="btn-sm" (click)="changeprofilepic()">change profilepic</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="content section">
+         <form [formGroup]="updateform" (ngSubmit)="update()">
+            <h2>details</h2>
+            <p class="username">username: <b>{{me.username}}</b></p>
+            <div class="fields">
+                <div>
+                    <label for="niveau">niveau</label>
+                    <select id="niveau" name="niveau" formControlName="niveau">
+                        <option value="1">cute</option>
+                        <option value="2">fit</option>
+                        <option value="3">scary</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="discipline">discipline</label>
+                    <select id="discipline" name="discipline" formControlName="discipline">
+                        <option value="cardio">cardio</option>
+                        <option value="power">powerlifting</option>
+                        <option value="builder">bodybuilding</option>
+                        <option value="athlete">athletics</option>
+                        <option value="casual">casual fitness</option>
+                        <option value="coach">coaching</option>
+                    </select>
+                </div>
+            </div>
+            <div class="field">
+                <label for="description">description</label>
+                <input id="description" type="text" formControlName="description">
+            </div>
+            <div class="actions">
+                <button type="submit" [disabled]="updateform.invalid">submit</button>
+            </div>
+        </form>
+    </section>
+</div>
+}
+
+
+@if (responseMessage) {
+  <p class="notice">{{ responseMessage }}</p>
+}
+</main>

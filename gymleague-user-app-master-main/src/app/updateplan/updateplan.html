@@ -1,0 +1,26 @@
+<form class="panel" [formGroup]="trainingsplan" (ngSubmit)="create()">
+    <h2 class="title">update plan</h2>
+    <div class="fields">
+        <div>
+            <label for="name">name the plan</label>
+            <input type="text" id="name" formControlName="name">
+        </div>
+        <div>
+            <label for="coach">add a coach</label>
+            <input type="text" id="coach" formControlName="coach"> <!--add nsearch for coaches, or id-->
+        </div>
+        <div>
+            <label for="day">assign a day</label>
+            <input type="week" id="day" formControlName="day">
+        </div>
+    </div>
+    <p class="group-label">exercises</p>
+    <div class="toggles">
+    @for (exercise of exercisedb(); track exercise.id) {
+        <label class="toggle"><input type="checkbox" (change)="addexercise(exercise.id)">{{exercise.name}}</label>
+    }
+    </div>
+    <div class="actions">
+        <button type="submit" [disabled]="trainingsplan.invalid">save plan</button>
+    </div>
+</form>

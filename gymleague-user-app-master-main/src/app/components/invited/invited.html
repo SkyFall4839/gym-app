@@ -1,0 +1,25 @@
+@for (event of events(); track event.id) {
+    <article class="event">
+        <h1>{{ event.name }}</h1>
+        <p class="meta">by <b>{{ event.owner }}</b> at <b>{{ event.location }}</b></p>
+        <p class="meta">on <b>{{ event.date }}</b> </p>
+        <p class="desc">{{ event.description }}</p>
+
+        @if (event.cancelled == false) {
+        <div class="cancel">
+            <label [for]="'reason-' + $index">give us a good reason why not</label>
+            <div class="cancel-row">
+                <input [id]="'reason-' + $index" #reasonInput (input)="0" type="text" required>
+                <button class="btn-danger" type="button" [disabled]="!reasonInput.value.trim()" (click)="cancle(event.id, reasonInput.value)">
+                    cancle
+                </button>
+            </div>
+        </div>
+        }
+        @else {
+            <p class="cancelled">you have canceled this event</p>
+        }
+   </article>
+} @empty {
+    <p class="none">You're not in any groups yet.</p>
+}

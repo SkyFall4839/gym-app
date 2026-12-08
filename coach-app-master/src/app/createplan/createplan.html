@@ -1,0 +1,31 @@
+@if (trainingsplan) {
+  <form [formGroup]="trainingsplan" (ngSubmit)="create()">
+    <h2 class="title">new plan</h2>
+    <div class="fields">
+      <div>
+        <label for="name">name the plan</label>
+        <input type="text" id="name" formControlName="name" placeholder="e.g. push day">
+      </div>
+      <div>
+        <label for="coach">athlete (user id)</label>
+        <input type="text" id="coach" formControlName="coach">
+      </div>
+      <div>
+        <label for="day">assign a day</label>
+        <input type="text" id="day" formControlName="day" placeholder="e.g. monday">
+      </div>
+    </div>
+    <p class="group-label">exercises</p>
+    <div class="toggles" formArrayName="selectedMultiItems">
+      @for (control of multiItemsFormArray.controls; track control; let index = $index) {
+        <label class="toggle">
+          <input type="checkbox" [formControlName]="index">
+          {{ exercisedb[index].name }}
+        </label>
+      }
+    </div>
+    <div class="actions">
+      <button type="submit" [disabled]="trainingsplan.invalid">create</button>
+    </div>
+  </form>
+}

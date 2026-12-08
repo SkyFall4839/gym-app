@@ -1,0 +1,98 @@
+<!-- get scoreboard, score, and friends list from BE, display, Button to start Training-->
+<app-header></app-header>
+
+<section class="scoreboard" aria-label="Your Score">
+    <div class="scoreboard-inner">
+        <h1>Your Score</h1>
+        <p class="score num">{{Score()?.score ?? '–'}}</p>
+        <a class="btn" routerLink="/planer">start a session</a>
+    </div>
+</section>
+
+<main class="page boards">
+    <section class="section tight">
+        <h2>Global scoreboard</h2>
+        <div class="scroll-x">
+            <table class="league">
+                <tr>
+                    <th>place</th>
+                    <th>name</th>
+                    <th>score</th>
+                </tr>
+                @for (place of Board(); track $index) {
+                    <tr>
+                        <td>{{place.placement}}</td>
+                        <td>{{place.name}}</td>
+                        <td>{{place.score}}</td>
+                    </tr>
+                }
+            </table>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Your friendgroup</h2>
+        <div class="scroll-x">
+            <table class="league">
+                <tr>
+                    <th>place</th>
+                    <th>name</th>
+                    <th>score</th>
+                </tr>
+                @for (place of Friends(); track $index) {
+                    <tr>
+                        <td>{{place.placement}}</td>
+                        <td>{{place.name}}</td>
+                        <td>{{place.score}}</td>
+                    </tr>
+                }
+            </table>
+        </div>
+    </section>
+
+    <!-- Team sport: coaches score with their athletes' points, gyms with their coaches' -->
+    <section class="section">
+        <h2>Coach league</h2>
+        <div class="scroll-x">
+            <table class="league">
+                <tr>
+                    <th>place</th>
+                    <th>coach</th>
+                    <th>athletes</th>
+                    <th>score</th>
+                </tr>
+                @for (place of Coaches(); track place.id) {
+                    <tr>
+                        <td>{{place.rank}}</td>
+                        <td>{{place.name}}</td>
+                        <td>{{place.members}}</td>
+                        <td>{{place.score}}</td>
+                    </tr>
+                }
+            </table>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Gym league</h2>
+        <div class="scroll-x">
+            <table class="league">
+                <tr>
+                    <th>place</th>
+                    <th>gym</th>
+                    <th>members</th>
+                    <th>score</th>
+                </tr>
+                @for (place of Gyms(); track place.id) {
+                    <tr>
+                        <td>{{place.rank}}</td>
+                        <td>{{place.name}}</td>
+                        <td>{{place.members}}</td>
+                        <td>{{place.score}}</td>
+                    </tr>
+                }
+            </table>
+        </div>
+    </section>
+</main>
+<app-footer/>

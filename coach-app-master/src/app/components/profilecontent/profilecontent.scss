@@ -1,0 +1,85 @@
+:host {
+  display: block;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.image {
+  position: relative;
+  z-index: 0;
+  align-self: start;
+}
+
+// Slanted teal plate behind the photo.
+.image::before {
+  content: '';
+  position: absolute;
+  inset: 8px -6px -6px 8px;
+  z-index: -1;
+  background: var(--teal);
+  transform: skewX(var(--slant));
+}
+
+.image img {
+  width: 140px;
+  height: 140px; // Increased from 84px
+  object-fit: cover;
+  background: var(--bg-deep);
+}
+
+.facts {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed; // Forces 2 equal-width columns across all rows
+
+  tr {
+    display: table-row;
+    border-bottom: 1px solid var(--line); // Keeps your horizontal divider line full-width
+  }
+
+  td {
+    display: table-cell;
+    width: 50%;
+    padding: 8px 16px 8px 0;
+    vertical-align: top;
+  }
+}
+
+.content {
+  min-width: 0;
+}
+
+h2 {
+  margin-bottom: 8px;
+  font-size: 1.7rem;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  margin-top: 14px;
+
+  p {
+    margin: 0;
+    font-weight: 700;
+    color: var(--teal-hi);
+  }
+}
+
+@media (min-width: 560px) {
+  .profile {
+    grid-template-columns: 190px 1fr;
+    gap: 26px;
+  }
+
+  .image img {
+    width: 190px;
+    height: 190px; // Increased from 120px (or use height: 100% if you want it to match the full text height)
+  }
+}

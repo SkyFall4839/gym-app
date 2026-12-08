@@ -1,0 +1,10 @@
+
+<!-- PROFILEIMAGE and PROFILECONTENT for user-->
+<app-backheader/>
+<main class="page">
+  <header class="page-head split">
+    <h1>my profile</h1>
+    <a class="btn" routerLink="/settings" routerLinkActive="active" ariaCurrentWhenActive="page">Change Profile</a>
+  </header>
+  <app-profilecontent [profile]="me()"/>
+</main>

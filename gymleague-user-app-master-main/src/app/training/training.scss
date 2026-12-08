@@ -1,0 +1,91 @@
+:host {
+  display: block;
+}
+
+:host(.fullscreen) {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 9999;
+    background-color: var(--bg);
+    overflow: auto;
+}
+
+.training {
+  max-width: 560px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: calc(18px + var(--safe-top));
+  padding-bottom: calc(28px + var(--safe-bottom));
+}
+
+.loading {
+  padding: 40px 0;
+  color: var(--fg-2);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.count {
+  font-size: 1.4rem;
+  font-weight: 800;
+  font-style: italic;
+  font-stretch: 70%;
+  color: var(--fg-3);
+
+  b { color: var(--fg); }
+}
+
+.progress {
+  height: 12px;
+  margin: 10px 0 28px;
+  background: var(--bg-deep);
+  transform: skewX(var(--slant));
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--teal);
+}
+
+.exercise-name {
+  margin-bottom: 26px;
+  font-size: clamp(2.6rem, 13vw, 4rem);
+  overflow-wrap: anywhere;
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+
+  input {
+    min-height: 92px;
+    font-size: 3rem;
+    font-weight: 900;
+    font-style: italic;
+    font-stretch: 65%;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.save {
+  margin-top: 22px;
+  min-height: 58px;
+  font-size: 1.15rem;
+}
+
+.navigation-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 28px;
+}

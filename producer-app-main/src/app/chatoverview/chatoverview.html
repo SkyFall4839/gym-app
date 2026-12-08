@@ -1,0 +1,38 @@
+<app-backheader></app-backheader>
+@if (switch() == true) {
+    <app-stalker [victim]="victim()" (stop)="closeStalker()"></app-stalker>
+}
+
+<main class="page">
+    <header class="page-head">
+        <h1>chats</h1>
+    </header>
+
+    <section class="section tight">
+        <h2>requests</h2>
+        <ul class="rows">
+        @for (request of requests(); track $index) {
+            <li>
+                <button type="button" class="btn-text grow name" (click)="openstalker(request.id)">{{request.name}}</button>
+                <button type="button" class="btn-sm btn-solid" (click)="accept(request.id, request.name)">accept</button>
+                <button type="button" class="btn-sm" (click)="reject(request.id, request.name)">reject</button>
+            </li>
+        } @empty {
+            <li class="none">No requests right now.</li>
+        }
+        </ul>
+    </section>
+
+    <section class="section">
+        <h2>friends</h2>
+        <ul class="rows">
+        @for (friend of friends(); track $index) {
+            <li>
+                <button type="button" class="btn-text grow name" (click)="openchat(friend.id)">{{friend.id}}</button>
+            </li>
+        } @empty {
+            <li class="none">No friends added yet.</li>
+        }
+        </ul>
+    </section>
+</main>

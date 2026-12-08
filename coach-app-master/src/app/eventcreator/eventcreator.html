@@ -1,0 +1,24 @@
+<form [formGroup]="eventform" (ngSubmit)="upload()">
+  <h2 class="title">new event</h2>
+  <div class="field">
+    <label for="ev-name">event name</label>
+    <input type="text" id="ev-name" formControlName="name" placeholder="e.g. summer deadlift cup">
+  </div>
+  <div class="field">
+    <label for="ev-description">description</label>
+    <input type="text" id="ev-description" formControlName="description" placeholder="what's happening">
+  </div>
+  <div class="fields">
+    <div>
+      <label for="ev-location">location</label>
+      <input type="text" id="ev-location" autocomplete="address-level1" formControlName="location">
+    </div>
+    <div>
+      <label for="ev-date">date</label>
+      <input type="datetime-local" id="ev-date" formControlName="date">
+    </div>
+  </div>
+  <div class="actions">
+    <button type="submit">create event</button>
+  </div>
+</form>

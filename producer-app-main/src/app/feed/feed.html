@@ -1,0 +1,45 @@
+<!-- gets list of posts (image + caption + likes) from BE Algorythm, displays, likebutton, !UPDATES?-->
+<app-header></app-header>
+
+<main class="page">
+    <header class="page-head split">
+        <h1>feed</h1>
+        <button [class.btn-solid]="!builder" (click)="show()">{{ builder ? 'close' : 'post sth' }}</button>
+    </header>
+
+    @if (builder) {
+        <section class="panel composer">
+            <app-posting></app-posting>
+        </section>
+    }
+
+    @for (post of Fpostlist(); track $index) {
+    <article class="post">
+        <div class="image">
+            <img [src]="post.image" [alt]="post.title">
+        </div>
+        <div class="post-text">
+            <div class="post-head">
+                <h2>{{post.title}}</h2>
+                <div class="content">
+                    @if (post.likes != null) {
+                    <button class="btn-sm like" (click)="like(post.id)">like <span class="num">{{post.likes}}</span></button>
+                    }
+                </div>
+            </div>
+            <p>{{post.description}}</p>
+        </div>
+        <div>
+            <!--add mini scrollview
+            @for (comment of post.comments; track $index) {
+                <p>{{comment.username}}, {{comment.time}}</p>
+                <p>{{comment.comment}}</p>
+            }-->
+        </div>
+    </article>
+    } @empty {
+        <p class="secondary">Nothing posted yet.</p>
+    }
+</main>
+
+<app-footer/>

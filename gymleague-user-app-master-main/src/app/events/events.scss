@@ -1,0 +1,28 @@
+.switch {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 6px;
+  padding: 4px 0;
+  overflow-x: auto;
+}
+
+.switch button {
+  --btn-bg: transparent;
+  --btn-fg: var(--fg-2);
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  font-style: italic;
+  font-stretch: 72%;
+
+  &:hover {
+    --btn-bg: var(--band);
+    --btn-fg: var(--fg);
+  }
+
+  &.on {
+    --btn-bg: var(--teal);
+    --btn-fg: var(--on-teal);
+  }
+}

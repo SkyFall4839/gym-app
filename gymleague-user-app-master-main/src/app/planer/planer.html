@@ -1,0 +1,53 @@
+
+<app-header></app-header>
+<section class="start" aria-labelledby="start-title">
+    <form class="start-inner" [formGroup]="planform" (ngSubmit)="train()">
+        <h1 id="start-title">train now</h1>
+        <div class="start-row">
+            <div class="start-select">
+                <label for="plan">select a plan</label>
+                <select id="plan" formControlName="plan">
+                    @for (plan of plans(); track $index) {
+                        <option value={{plan.id}}>{{plan.name}}</option>
+                    }
+                </select>
+            </div>
+            <button type="button" class="go" [routerLink]="['/training', planform.get('plan')?.value]" [disabled]="!planform.get('plan')?.value">let's go!</button>
+        </div>
+    </form>
+</section>
+
+<main class="page">
+<header class="page-head split">
+    <h2 class="plans-title">my plans</h2>
+    <button [class.btn-solid]="!builder" (click)="show()">{{ builder ? 'close' : 'create a new plan' }}</button>
+</header>
+
+@if (builder) {
+    <section class="panel builder">
+        <app-createplan></app-createplan>
+    </section>
+}
+
+<ul class="rows">
+@for (plan of plans(); track plan.id) {
+    @if (plan.id != null) {
+    <li class="plan">
+        <div class="plan-row">
+            <span class="grow plan-name">{{plan.name}}</span>
+            <button class="btn-text" (click)="openlog(plan.id)">
+                {{ openLogId() === plan.id ? 'hide log' : 'show log' }}
+            </button>
+        </div>
+        @if (openLogId() === plan.id) {
+            <app-log [plan]="plan"></app-log>
+        }
+    </li>
+    }
+} @empty {
+    <li class="none">No plans yet.</li>
+}
+</ul>
+</main>
+
+<app-footer></app-footer>

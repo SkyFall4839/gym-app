@@ -1,0 +1,32 @@
+<app-header></app-header>
+<main class="page">
+  <header class="page-head">
+    <h1>athletes</h1>
+    <p>search an athlete by username and add them to your team.</p>
+  </header>
+
+  <form class="search" [formGroup]="searchForm">
+    <label for="searchterm">username</label>
+    <input type="text" id="searchterm" name="searchterm" placeholder="type username" formControlName="searchTerm" autocomplete="off">
+  </form>
+
+  <ul class="rows">
+    @for (user of users(); track user.userid) {
+      <li>
+        <span class="grow name">{{ user.username }}</span>
+        <button class="btn-sm" [class.btn-solid]="status()[user.userid] !== 'added'" (click)="authent(user.userid)"
+                [disabled]="status()[user.userid] === 'added'">
+          {{ status()[user.userid] === 'added' ? 'added' : 'add' }}
+        </button>
+        @if (messages()[user.userid]; as msg) {
+          <p class="msg" [class.error]="status()[user.userid] === 'error'">{{ msg }}</p>
+        }
+      </li>
+    } @empty {
+      @if (searchForm.controls.searchTerm.value) {
+        <li class="none">no users found.</li>
+      }
+    }
+  </ul>
+</main>
+<app-footer/>

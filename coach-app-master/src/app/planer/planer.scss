@@ -1,0 +1,23 @@
+.builder {
+  margin-bottom: 28px;
+}
+
+.rows > li.plan {
+  display: block;
+  padding: 0;
+}
+
+.plan-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+}
+
+.plan-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-style: italic;
+  font-stretch: 75%;
+  overflow-wrap: anywhere;
+}

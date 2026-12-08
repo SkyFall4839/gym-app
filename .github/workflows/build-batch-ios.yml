@@ -1,0 +1,71 @@
+name: Build Batch iOS Apps
+
+on:
+  push:
+    branches:
+      - ios-batch-build
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - dir: coach-app-master
+            ipa: GymLeague-Coach-unsigned.ipa
+            artifact: GymLeague-Coach-ios
+          - dir: producer-app-main
+            ipa: GymLeague-Producer-unsigned.ipa
+            artifact: GymLeague-Producer-ios
+          - dir: gymleague-user-app-master-main
+            ipa: GymLeague-User-unsigned.ipa
+            artifact: GymLeague-User-ios
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install dependencies
+        working-directory: ${{ matrix.dir }}
+        run: npm ci
+
+      - name: Build Angular app and sync Capacitor iOS
+        working-directory: ${{ matrix.dir }}
+        run: |
+          npm run build
+          node scripts/ensure-index.js
+          npx cap sync ios
+
+      - name: Archive unsigned iOS app
+        working-directory: ${{ matrix.dir }}
+        run: |
+          xcodebuild archive \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath ios/build/App.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM=""
+
+      - name: Package unsigned IPA
+        working-directory: ${{ matrix.dir }}
+        run: |
+          mkdir -p ios/build/ipa/Payload
+          cp -R ios/build/App.xcarchive/Products/Applications/App.app ios/build/ipa/Payload/
+          (cd ios/build/ipa && zip -r -y "../${{ matrix.ipa }}" Payload)
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.dir }}/ios/build/${{ matrix.ipa }}
+          if-no-files-found: error
