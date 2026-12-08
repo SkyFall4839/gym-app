@@ -1,0 +1,23 @@
+.page-head p {
+  font-size: 1.1rem;
+}
+
+.about-row p {
+  max-width: 62ch;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--fg-2);
+}
+
+@media (min-width: 640px) {
+  .about-row {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 24px;
+  }
+
+  .about-row > h2 {
+    align-self: start;
+  }
+}

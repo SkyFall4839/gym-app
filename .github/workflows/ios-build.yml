@@ -1,0 +1,61 @@
+name: Build iOS App
+
+on:
+  workflow_dispatch:
+    inputs:
+      configuration:
+        description: Xcode build configuration
+        type: choice
+        default: Release
+        options:
+          - Release
+          - Debug
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Angular app and sync Capacitor iOS
+        run: |
+          npm run build
+          node scripts/ensure-index.js
+          npx cap sync ios
+
+      - name: Archive unsigned iOS app
+        run: |
+          xcodebuild archive \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration "${{ inputs.configuration }}" \
+            -destination 'generic/platform=iOS' \
+            -archivePath ios/build/App.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM=""
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p ios/build/ipa/Payload
+          cp -R ios/build/App.xcarchive/Products/Applications/App.app ios/build/ipa/Payload/
+          (cd ios/build/ipa && zip -r -y ../GymLeague-Gym-unsigned.ipa Payload)
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GymLeague-Gym-ios-${{ inputs.configuration }}
+          path: ios/build/GymLeague-Gym-unsigned.ipa
+          if-no-files-found: error

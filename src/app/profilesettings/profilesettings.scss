@@ -1,0 +1,52 @@
+.section > h2,
+form > h2 {
+  margin-bottom: 14px;
+}
+
+.picture {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.image {
+  position: relative;
+  z-index: 0;
+}
+
+.image::before {
+  content: '';
+  position: absolute;
+  inset: 8px -6px -6px 8px;
+  z-index: -1;
+  background: var(--teal);
+  transform: skewX(var(--slant));
+}
+
+.image img {
+  width: 104px;
+  height: 104px;
+  object-fit: cover;
+  background: var(--bg-deep);
+}
+
+.upload {
+  display: flex;
+  flex: 1 1 220px;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+
+  label { margin: 0; }
+}
+
+.username {
+  margin-bottom: 18px;
+  color: var(--fg-2);
+}
+
+.code {
+  max-width: 280px;
+}

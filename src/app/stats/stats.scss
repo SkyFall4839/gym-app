@@ -1,0 +1,129 @@
+// Slanted accent hero with a big italic number, like the user app's scoreboard
+.scoreboard {
+  color: var(--on-teal);
+  background: var(--teal);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), 0 100%);
+}
+
+.scoreboard-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 16px;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 18px var(--gutter) 44px;
+}
+
+.scoreboard h1 {
+  flex: 1 0 100%;
+  font-size: 1rem;
+  font-weight: 750;
+  font-style: normal;
+  font-stretch: 100%;
+  color: inherit;
+}
+
+.score {
+  margin: 0;
+  font-size: clamp(3.8rem, 19vw, 8.5rem);
+  font-weight: 900;
+  font-style: italic;
+  font-stretch: 62%;
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.score-detail {
+  margin: 0 0 6px;
+  font-weight: 750;
+}
+
+// Key numbers: 2 columns on phones, 4 on wider screens
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+
+  @media (min-width: 600px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+  background: var(--band);
+  border-top: 4px solid var(--teal);
+
+  .value {
+    font-size: 2.2rem;
+    font-weight: 900;
+    font-style: italic;
+    font-stretch: 65%;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .label {
+    margin-top: 4px;
+    font-size: 0.85rem;
+    color: var(--fg-2);
+  }
+}
+
+h3 {
+  margin: 20px 0 8px;
+  color: var(--fg-2);
+}
+
+.compare td:not(:first-child),
+.compare th:not(:first-child) {
+  font-weight: 700;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 7rem 1fr 2rem;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+  font-size: 0.92rem;
+}
+
+.bar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar {
+  height: 12px;
+  background: var(--bg-deep);
+  transform: skewX(var(--slant));
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--teal);
+}
+
+.bar-row .num {
+  text-align: right;
+  font-weight: 800;
+}
+
+.facts {
+  font-size: 1.05rem;
+}
+
+.league tr.me td:not(:first-child) {
+  color: var(--teal-hi);
+}
+
+.more {
+  margin-top: 28px;
+}

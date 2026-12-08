@@ -1,0 +1,28 @@
+<main class="login">
+  <section class="login-side">
+    <p class="wordmark login-mark"><span>gym</span><span>league</span><span class="app-tag">gym</span></p>
+    <p class="login-line">Your members are training. Watch your team climb.</p>
+  </section>
+
+  <form class="login-form" [formGroup]="lockscreenForm" (ngSubmit)="onSubmit()">
+    <div class="lockscreen-container">
+      <h1>Lock Screen</h1>
+      <div class="form-group">
+        <div class="field">
+          <label for="username">Enter Username</label>
+          <input type="text" id="username" formControlName="username" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Enter Password</label>
+          <input type="password" id="password" formControlName="password" autocomplete="current-password" required>
+        </div>
+      </div>
+      <button class="btn-wide" type="submit" [disabled]="lockscreenForm.invalid || loading">
+        {{ loading ? 'signing in...' : 'sign in' }}
+      </button>
+      @if (errorMessage) {
+        <p class="login-error">{{ errorMessage }}</p>
+      }
+    </div>
+  </form>
+</main>

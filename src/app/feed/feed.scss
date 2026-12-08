@@ -1,0 +1,57 @@
+.composer {
+  margin-bottom: 28px;
+}
+
+.post {
+  margin: 0 calc(var(--gutter) * -1) 28px;
+  background: var(--band);
+}
+
+.image {
+  display: flex;
+  justify-content: center;
+  background: var(--bg-deep);
+}
+
+.image img {
+  width: 100%;
+  max-width: 600px; // Caps width on desktop so images aren't blown up beyond their resolution
+  aspect-ratio: 4 / 5;
+  max-height: 72vh;
+  object-fit: cover; // Use 'contain' instead if you don't want edges cropped/zoomed in
+  background: var(--bg-deep);
+}
+
+.post-text {
+  padding: 14px var(--gutter) 18px;
+
+  p {
+    max-width: 60ch;
+    margin: 6px 0 0;
+    color: var(--fg-2);
+  }
+}
+
+.post-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+
+  h2 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.like .num {
+  font-weight: 900;
+  font-style: italic;
+}
+
+@media (min-width: 600px) {
+  .post {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
